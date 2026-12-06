@@ -1,0 +1,66 @@
+name: Java CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+# Least privilege: the workflow only needs to read the repository.
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out code
+        uses: actions/checkout@v7
+
+      - name: Set up Java 17
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: maven   # reuse downloaded dependencies between runs
+
+      - name: Run tests
+        run: mvn -B clean test
+
+      # Tests labelled @DisplayName("KNOWN DEFECT: ...") pass on purpose: they
+      # confirm documented defects that still exist (see README "Known Defects").
+      # This step makes each one visible as a warning on the run page, and in
+      # a table on the run summary, without failing the build.
+      - name: Report known defects
+        run: |
+          defects=$(grep -rhoP '@DisplayName\("KNOWN DEFECT: \K[^"]+' src/test/java || true)
+
+          if [ -z "$defects" ]; then
+            echo "## ✅ No known defects" >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+
+          {
+            echo "## ⚠️ Known defects"
+            echo ""
+            echo "All tests passed. The tests below pass because they **confirm** documented"
+            echo "defects that still exist. See *Known Defects* in the README."
+            echo ""
+            echo "| Defect |"
+            echo "|---|"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+          while IFS= read -r defect; do
+            echo "::warning title=Known defect::$defect (see README)"
+            echo "| $defect |" >> "$GITHUB_STEP_SUMMARY"
+          done <<< "$defects"
+
+      # Keep the JUnit reports for every run, including failed ones.
+      - name: Upload test reports
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: surefire-reports
+          path: target/surefire-reports/
+          if-no-files-found: warn
