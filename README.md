@@ -19,3 +19,19 @@ I selected this artifact to showcase my backend software engineering skills by r
 
 ### Reflection and Course Outcomes
 Refactoring this project reinforced Spring MVC separation of concerns and taught me how to manage legacy technical debt—specifically configuring Maven runtimes and converting intentional validation flaws into characterization tests so the CI pipeline flags known defects cleanly. This enhancement meets the software design and engineering course outcomes by turning a basic Java app into a production-ready web service, while the algorithmic and database outcomes remain scheduled for upcoming enhancements.
+
+---
+
+## Algorithms and Data Structures
+
+* **[Original Artifact](https://github.com/WoW112119/WoW112119.github.io/tree/main/Module-5/original)**
+* **[Enhanced Artifact](https://github.com/WoW112119/WoW112119.github.io/tree/main/Module-6/enhanced)**
+
+### Artifact Description
+This artifact expands the CS-320 Contact and Task Management System—previously refactored into a Spring Boot REST API—by adding an algorithmic task scheduling engine exposed through dedicated REST endpoints.
+
+### Justification and Enhancements
+I selected this artifact to demonstrate how data structure design drives backend scalability, replacing an O(n) linear scan with a thread-safe binary min-heap (`PriorityQueue`), a `HashMap` for O(1) lookups and lazy deletion, and a time-invariant dynamic priority key with aging to prevent starvation. Benchmarking 10,000 random tasks showed a 209x reduction in comparisons (239,310 vs. 49,995,000) and a ~22x local speedup, backed by 127 passing unit and MockMvc tests.
+
+### Reflection and Course Outcomes
+Factoring the current time out of the per-task heap key to preserve O(log n) ordering—while making `Task` immutable and moving queue actions to `/api/tasks/queue/next` (GET) and `/api/tasks/queue/claim` (POST)—reinforced how data structure invariants and API design must work together. This enhancement meets the algorithmic design, trade-off evaluation, and security mindset outcomes (using a server-side `Clock` bean to prevent client timestamp spoofing), with database persistence scheduled for the final enhancement.
