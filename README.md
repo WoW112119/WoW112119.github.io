@@ -44,7 +44,7 @@ This artifact is a Contact Management System originally created in CS-320 as a s
 I selected this artifact to showcase my backend software engineering skills by refactoring a monolithic, non-scalable app into a layered Spring Boot REST API with separate Controller, Service, and Model layers. I improved the artifact by adding centralized `@RestControllerAdvice` exception handling for proper HTTP 400/409 responses and a GitHub Actions CI pipeline to automate testing on every commit.
 
 ### Reflection and Course Outcomes
-Refactoring this project reinforced Spring MVC separation of concerns and taught me how to manage legacy technical debt—specifically configuring Maven runtimes and converting intentional validation flaws into characterization tests so the CI pipeline flags known defects cleanly. This enhancement meets the software design and engineering course outcomes by turning a basic Java app into a production-ready web service, while the algorithmic and database outcomes remain scheduled for upcoming enhancements.
+Refactoring this project reinforced Spring MVC separation of concerns and taught me how to manage legacy technical debt—specifically configuring Maven runtimes and converting intentional validation flaws into characterization tests so the CI pipeline flags known defects cleanly. This enhancement meets the software design and engineering course outcomes by turning a basic Java app into a production-ready web service, laying the foundation for the algorithmic and database enhancements that follow.
 
 ---
 
@@ -60,7 +60,7 @@ This artifact expands the CS-320 Contact and Task Management System—previously
 I selected this artifact to demonstrate how data structure design drives backend scalability, replacing an O(n) linear scan with a thread-safe binary min-heap (`PriorityQueue`), a `HashMap` for O(1) lookups and lazy deletion, and a time-invariant dynamic priority key with aging to prevent starvation. Benchmarking 10,000 random tasks showed a 209x reduction in comparisons (239,310 vs. 49,995,000) and a ~22x local speedup, backed by 127 passing unit and MockMvc tests.
 
 ### Reflection and Course Outcomes
-Factoring the current time out of the per-task heap key to preserve O(log n) ordering—while making `Task` immutable and moving queue actions to `/api/tasks/queue/next` (GET) and `/api/tasks/queue/claim` (POST)—reinforced how data structure invariants and API design must work together. This enhancement meets the algorithmic design, trade-off evaluation, and security mindset outcomes (using a server-side `Clock` bean to prevent client timestamp spoofing), with database persistence scheduled for the final enhancement.
+Factoring the current time out of the per-task heap key to preserve O(log n) ordering—while making `Task` immutable and moving queue actions to `/api/tasks/queue/next` (GET) and `/api/tasks/queue/claim` (POST)—reinforced how data structure invariants and API design must work together. This enhancement meets the algorithmic design, trade-off evaluation, and security mindset outcomes (using a server-side `Clock` bean to prevent client timestamp spoofing), setting the stage for the database persistence enhancement that follows.
 
 ---
 
