@@ -1,0 +1,30 @@
+# Local PostgreSQL for development.
+#
+#   cp .env.example .env      # then set a real password in .env
+#   docker compose up -d      # start the database
+#   mvn spring-boot:run       # the app reads the same .env file
+#
+# Credentials come from .env (git-ignored). Compose refuses to start if they
+# are missing, instead of falling back to a default password.
+services:
+  postgres:
+    image: postgres:17-alpine
+    container_name: contact-api-postgres
+    environment:
+      POSTGRES_DB: ${DB_NAME:?Set DB_NAME in .env}
+      POSTGRES_USER: ${DB_USERNAME:?Set DB_USERNAME in .env}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in .env}
+    ports:
+      # Bound to localhost only: the database is not reachable from the network.
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - contact-api-pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U \"$${POSTGRES_USER}\" -d \"$${POSTGRES_DB}\""]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    restart: unless-stopped
+
+volumes:
+  contact-api-pgdata:
