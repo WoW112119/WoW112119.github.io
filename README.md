@@ -35,3 +35,19 @@ I selected this artifact to demonstrate how data structure design drives backend
 
 ### Reflection and Course Outcomes
 Factoring the current time out of the per-task heap key to preserve O(log n) ordering—while making `Task` immutable and moving queue actions to `/api/tasks/queue/next` (GET) and `/api/tasks/queue/claim` (POST)—reinforced how data structure invariants and API design must work together. This enhancement meets the algorithmic design, trade-off evaluation, and security mindset outcomes (using a server-side `Clock` bean to prevent client timestamp spoofing), with database persistence scheduled for the final enhancement.
+
+---
+
+## Databases
+
+* **[Original Artifact](https://github.com/WoW112119/WoW112119.github.io/tree/main/Module-5/original)**
+* **[Enhanced Artifact](https://github.com/WoW112119/WoW112119.github.io/tree/main/Module-7/enhanced)**
+
+### Artifact Description
+This artifact completes the evolution of the CS-320 Contact and Task Management System—previously refactored into a Spring Boot REST API with a MinHeap task scheduler—by replacing in-memory storage with a persistent, normalized PostgreSQL database.
+
+### Justification and Enhancements
+I selected this artifact to demonstrate relational data modeling, transactional integrity, and database security using Flyway migrations (`V1__init.sql`), Hibernate validate-only mode, a normalized `contacts`/`tasks` schema with `ON DELETE RESTRICT` and an indexed foreign key, and separate JPA entities implementing `Persistable<String>` to prevent silent overwrites on duplicate IDs. Security and reliability are enforced through parameterized JPQL queries, environment-only credentials, sanitized 409 error responses, pessimistic row locking (`SELECT ... FOR UPDATE`), and an expanded suite of 155 tests (137 unit/controller tests and 18 PostgreSQL 17 Testcontainers integration and SQL injection tests).
+
+### Reflection and Course Outcomes
+Keeping the in-memory MinHeap synchronized with PostgreSQL taught me to run `TransactionTemplate` inside the `synchronized` lock, reload the heap via `SmartInitializingSingleton` before Tomcat accepts traffic, and truncate Java nanosecond timestamps to PostgreSQL microseconds for deterministic restart tie-breaking. This enhancement completes the remaining database engineering and security mindset outcomes from Module One, finalizing all three technical enhancement categories for the ePortfolio.
