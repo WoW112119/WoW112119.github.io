@@ -1,5 +1,31 @@
 # Jeff Wonder — Computer Science ePortfolio
 
+## Professional Self-Assessment
+
+I earned my Bachelor’s in Computer Science and built this ePortfolio as a springboard for moving from commercial CDL trucking into software engineering. The program gave me the opportunity to take my hands-on, problem-solving experience and turn it into actual engineering skills, which has led directly to my current Quality Assurance Engineering Co-op and my subsequent move into a backend development role next semester. The program has instilled in me engineering values around writing clean, reusable code and treating software security as a core value.
+
+### Collaborating in a Team Environment
+
+My QA Engineering co-op has been absolutely vital in terms of learning how to work as part of a software development team. I've built a Postman collection for API testing and used a Selenium framework for automated UI testing. It's given me a real insight into the way the team works, the importance of adhering to team coding standards, the value of incorporating feedback from code reviews, and the importance of writing maintainable test suites that will catch regressions as early as possible.
+
+### Communicating with Stakeholders
+
+Building a fitness coaching mobile app for a friend has been my first real-world experience communicating with a non-technical stakeholder. It taught me how to explain technical decisions like database structure, UI flows, and platform choice in a way that makes sense to a non-technical entity, and how to get the engineering trade-offs right in the context of the user.
+
+### Data Structures and Algorithms
+
+The Data Structures and Algorithms course taught me to be very systematic about the performance trade-offs you make when you're writing code. Implementing the fundamental structures in C++ gave me a solid grounding in how the choice of structure can have a massive impact on both runtime and memory consumption. I take that same approach with my own work when I'm designing a backend service or performing a data lookup.
+
+### Software Engineering and Databases
+
+Designing the coach and client fitness app is really cementing my software engineering and database design skills. We started with a Product Requirements Document and then modeled a fully normalized relational database schema for the key components of the app. This process itself is a real test of my ability to think through entity relationships, data integrity, and the system's long-term maintainability. I’ve had to think about security from the start, assuming inputs will be malformed or adversarial in some way, and design defenses at every level. In practice, that translates to strict input validation at the API level, the use of parameterized queries to prevent SQL injection, keeping credentials out of the source code via environment variables, and never exposing internal stack traces or database schema in any error response. Catching those edge cases in automated tests prior to the code ever reaching production is fundamental to the way I build and test software.
+
+### Portfolio Summary
+
+The artifacts below are a record of the evolution of a CS-320 Java Contact Management System into a production quality backend service via three key enhancements. The first of these is the Software Design and Engineering enhancement which restructures the app as a layered Spring Boot REST API with centralized exception handling and CI via GitHub Actions. The second is the Algorithms and Data Structures enhancement, which introduces an immutable Task model and a thread-safe min-heap priority queue with dynamic aging and lazy deletion, backed up by a deterministic comparison benchmark. The third is the Databases enhancement, which replaces the in-memory storage with a normalized PostgreSQL database with Flyway migrations, pessimistic row locking, and containerized integration tests. All of these enhancements, along with the code review video and the associated narratives, are evidence of my readiness for backend software engineering.
+
+---
+
 ## Code Review Link
 
 **[Code Review](https://drive.google.com/file/d/1fMyhOt7PUk31n6FytOn2q3ZlO7uYibrr/view?usp=sharing)**
